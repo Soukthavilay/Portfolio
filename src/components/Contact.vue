@@ -1,9 +1,5 @@
 <template>
   <section id="contact" ref="root" class="relative py-32 md:py-48 overflow-hidden bg-onyx">
-    <!-- Background mega text -->
-    <div ref="megaWord" class="absolute inset-0 flex items-center justify-center pointer-events-none">
-      <span class="font-display text-[22vw] leading-none text-blood/10 whitespace-nowrap">CONTACT</span>
-    </div>
     <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[50vw] h-[50vw] rounded-full bg-blood/10 blur-[180px]"></div>
 
     <div class="container mx-auto px-6 relative z-10 grid md:grid-cols-12 gap-12">
@@ -56,16 +52,7 @@
       <!-- Right: form -->
       <div class="md:col-span-7">
         <form ref="form" class="space-y-6 p-8 md:p-10 border border-gold/20 bg-coal/40 backdrop-blur relative">
-          <!-- Corner ticks -->
-          <span class="absolute -top-px -left-px w-6 h-px bg-gold"></span>
-          <span class="absolute -top-px -left-px w-px h-6 bg-gold"></span>
-          <span class="absolute -bottom-px -right-px w-6 h-px bg-gold"></span>
-          <span class="absolute -bottom-px -right-px w-px h-6 bg-gold"></span>
-
-          <div class="flex items-center justify-between">
-            <div class="font-mono text-[10px] tracking-[.3em] text-gold/70">TRANSMISSION</div>
-            <div class="font-mono text-[10px] tracking-[.3em] text-blood blink">REC</div>
-          </div>
+          <div class="font-mono text-[10px] tracking-[.3em] text-gold/70">TRANSMISSION</div>
 
           <div class="grid md:grid-cols-2 gap-6">
             <label class="block">
@@ -104,13 +91,10 @@
 <script lang="ts">
 import { defineComponent, ref, onMounted } from 'vue';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 export default defineComponent({
-  emits: ['scene'],
-  setup(_, { emit }) {
+  setup() {
     const root = ref<HTMLElement | null>(null);
-    const megaWord = ref<HTMLElement | null>(null);
     const t1 = ref<HTMLElement | null>(null);
     const t2 = ref<HTMLElement | null>(null);
     const t3 = ref<HTMLElement | null>(null);
@@ -138,18 +122,9 @@ export default defineComponent({
         y: 60, opacity: 0, duration: 1.1, ease: 'expo.out',
         scrollTrigger: { trigger: form.value, start: 'top 80%' },
       });
-      gsap.to(megaWord.value, {
-        xPercent: 10,
-        scrollTrigger: { trigger: root.value, start: 'top bottom', end: 'bottom top', scrub: 1 },
-      });
-
-      ScrollTrigger.create({
-        trigger: root.value, start: 'top center', end: 'bottom center',
-        onToggle: (s) => s.isActive && emit('scene', '06'),
-      });
     });
 
-    return { root, megaWord, t1, t2, t3, t4, desc, list, form };
+    return { root, t1, t2, t3, t4, desc, list, form };
   },
 });
 </script>

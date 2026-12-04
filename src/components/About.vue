@@ -1,10 +1,5 @@
 <template>
   <section id="about" ref="root" class="relative py-32 md:py-48 overflow-hidden bg-onyx">
-    <!-- Background quote -->
-    <div ref="bgQuote" class="absolute inset-0 flex items-center justify-center pointer-events-none">
-      <span class="font-display text-[18vw] leading-none text-bone/[.03] whitespace-nowrap">ABOUT</span>
-    </div>
-
     <div class="container mx-auto px-6 relative z-10 grid md:grid-cols-12 gap-10">
       <!-- Eyebrow column -->
       <div class="md:col-span-3">
@@ -38,7 +33,6 @@
             <div class="font-mono text-[10px] tracking-[.3em] text-gold/70 mb-2">REEL · 0{{ i + 1 }}</div>
             <div class="font-display text-4xl text-bone group-hover:text-blood transition-colors">{{ c.year }}</div>
             <div class="mt-4 text-sm text-bone/70 leading-relaxed">{{ c.text }}</div>
-            <div class="absolute top-4 right-4 w-2 h-2 bg-blood rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
           </div>
         </div>
       </div>
@@ -49,17 +43,14 @@
 <script lang="ts">
 import { defineComponent, ref, onMounted } from 'vue';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 export default defineComponent({
-  emits: ['scene'],
-  setup(_, { emit }) {
+  setup() {
     const root = ref<HTMLElement | null>(null);
     const eyebrow = ref<HTMLElement | null>(null);
     const para = ref<HTMLElement | null>(null);
     const quote = ref<HTMLElement | null>(null);
     const cards = ref<HTMLElement[]>([]);
-    const bgQuote = ref<HTMLElement | null>(null);
     const credits = [
       { year: '2019', text: 'Enrolled at University of Science and Technology, The University of Da Nang — Information Technology.' },
       { year: '2022', text: 'FREEMIND internship — Hugo, jQuery, JS. Shipped freemind.vn.' },
@@ -97,20 +88,9 @@ export default defineComponent({
         y: 80, opacity: 0, duration: 1, stagger: .15, ease: 'expo.out',
         scrollTrigger: { trigger: cards.value[0], start: 'top 85%' },
       });
-
-      // Parallax bg word
-      gsap.to(bgQuote.value, {
-        xPercent: -10,
-        scrollTrigger: { trigger: root.value, start: 'top bottom', end: 'bottom top', scrub: 1 },
-      });
-
-      ScrollTrigger.create({
-        trigger: root.value, start: 'top center', end: 'bottom center',
-        onToggle: (s) => s.isActive && emit('scene', '02'),
-      });
     });
 
-    return { root, eyebrow, para, quote, cards, bgQuote, credits };
+    return { root, eyebrow, para, quote, cards, credits };
   },
 });
 </script>

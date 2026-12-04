@@ -3,12 +3,9 @@
     <!-- Mega outro signature -->
     <div class="relative overflow-hidden">
       <div ref="signature" class="font-display font-black text-[20vw] leading-none text-bone whitespace-nowrap select-none flex w-max will-change-transform">
-        <template v-for="i in 2" :key="i">
+        <template v-for="i in 4" :key="i">
           <span class="pr-12">KOTI</span>
           <span class="pr-12 text-blood">·</span>
-          <span class="pr-12 outlined">KOTI</span>
-          <span class="pr-12 text-blood">·</span>
-          <span class="pr-12 text-gold/70">KOTI</span>
         </template>
       </div>
     </div>
