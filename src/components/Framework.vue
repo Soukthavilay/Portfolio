@@ -26,14 +26,12 @@
           v-for="(fw, i) in frameworks"
           :key="fw.name"
           class="group relative bg-coal/60 p-10 flex flex-col items-center justify-center text-center aspect-square overflow-hidden"
-          data-cursor
           ref="cards"
         >
           <!-- Hover red glow -->
           <div class="absolute inset-0 bg-gradient-to-br from-blood/0 via-blood/0 to-blood/0 group-hover:from-blood/20 group-hover:to-ember/40 transition-all duration-700"></div>
           <!-- Big index -->
           <span class="absolute top-4 left-4 font-mono text-[10px] tracking-[.3em] text-gold/40">0{{ i + 1 }}</span>
-          <span class="absolute top-4 right-4 w-2 h-2 rounded-full bg-blood/0 group-hover:bg-blood transition-colors"></span>
 
           <img
             :src="fw.logo"
@@ -43,11 +41,6 @@
           <h3 class="font-display text-xl text-bone group-hover:text-gold transition-colors relative z-10">{{ fw.name }}</h3>
           <div class="mt-2 text-[10px] tracking-[.3em] uppercase text-bone/40 group-hover:text-bone/80 transition-colors relative z-10">{{ fw.tag }}</div>
 
-          <!-- Corner ticks -->
-          <span class="absolute top-2 left-2 w-3 h-px bg-gold/40 group-hover:bg-blood transition-colors"></span>
-          <span class="absolute top-2 left-2 w-px h-3 bg-gold/40 group-hover:bg-blood transition-colors"></span>
-          <span class="absolute bottom-2 right-2 w-3 h-px bg-gold/40 group-hover:bg-blood transition-colors"></span>
-          <span class="absolute bottom-2 right-2 w-px h-3 bg-gold/40 group-hover:bg-blood transition-colors"></span>
         </div>
       </div>
     </div>
@@ -57,11 +50,9 @@
 <script lang="ts">
 import { defineComponent, ref, onMounted } from 'vue';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 export default defineComponent({
-  emits: ['scene'],
-  setup(_, { emit }) {
+  setup() {
     const root = ref<HTMLElement | null>(null);
     const t1 = ref<HTMLElement | null>(null);
     const t2 = ref<HTMLElement | null>(null);
@@ -90,11 +81,6 @@ export default defineComponent({
       gsap.from(cards.value, {
         opacity: 0, y: 60, scale: .9, duration: .9, stagger: .08, ease: 'expo.out',
         scrollTrigger: { trigger: grid.value, start: 'top 80%' },
-      });
-
-      ScrollTrigger.create({
-        trigger: root.value, start: 'top center', end: 'bottom center',
-        onToggle: (s) => s.isActive && emit('scene', '04'),
       });
     });
 

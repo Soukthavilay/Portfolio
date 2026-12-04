@@ -26,7 +26,6 @@
         v-for="(skill, i) in skills"
         :key="skill.name"
         class="group relative border-b last:border-b-0 border-gold/10 overflow-hidden cursor-pointer"
-        data-cursor
       >
         <div class="container mx-auto px-6 py-8 md:py-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4 md:gap-10 relative z-10">
           <div class="flex items-center gap-6 flex-none">
@@ -39,12 +38,6 @@
         </div>
         <!-- Hover wash -->
         <div class="absolute inset-0 bg-gradient-to-r from-blood/0 via-blood/20 to-blood/0 translate-x-[-100%] group-hover:translate-x-0 transition-transform duration-700"></div>
-        <!-- Hover marquee mega-word -->
-        <div class="absolute inset-0 flex items-center pointer-events-none overflow-hidden">
-          <div class="whitespace-nowrap font-display text-[10vw] leading-none text-blood/0 group-hover:text-blood/10 translate-x-10 group-hover:-translate-x-20 transition-all duration-1000">
-            {{ skill.name }} · {{ skill.name }} · {{ skill.name }}
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -53,11 +46,9 @@
 <script lang="ts">
 import { defineComponent, ref, onMounted } from 'vue';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 export default defineComponent({
-  emits: ['scene'],
-  setup(_, { emit }) {
+  setup() {
     const root = ref<HTMLElement | null>(null);
     const t1 = ref<HTMLElement | null>(null);
     const t2 = ref<HTMLElement | null>(null);
@@ -96,11 +87,6 @@ export default defineComponent({
           scrollTrigger: { trigger: rows.value, start: 'top 80%' },
         });
       }
-
-      ScrollTrigger.create({
-        trigger: root.value, start: 'top center', end: 'bottom center',
-        onToggle: (s) => s.isActive && emit('scene', '03'),
-      });
     });
 
     return { root, t1, t2, t3, desc, rows, skills };

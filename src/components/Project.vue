@@ -29,7 +29,6 @@
           v-for="(p, i) in projects"
           :key="p.title"
           class="flex-none w-[80vw] md:w-[60vw] lg:w-[50vw] h-screen pr-10 md:pr-20 flex items-center"
-          data-cursor
         >
           <a :href="p.link" target="_blank" class="group relative block w-full h-[78vh] overflow-hidden border border-gold/20 bg-coal/40">
             <!-- Number plate -->
@@ -42,7 +41,6 @@
             <!-- Visual: gradient + initials artwork -->
             <div class="absolute inset-0" :style="{ background: p.bg }"></div>
             <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent"></div>
-            <div class="absolute inset-0 grain"></div>
 
             <!-- Initials art -->
             <div class="absolute inset-0 flex items-center justify-center">
@@ -62,8 +60,6 @@
               </div>
             </div>
 
-            <!-- Hover red curtain -->
-            <div class="absolute inset-0 bg-blood translate-y-full group-hover:translate-y-[90%] transition-transform duration-700 z-0"></div>
           </a>
         </article>
 
@@ -149,8 +145,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 export default defineComponent({
-  emits: ['scene'],
-  setup(_, { emit }) {
+  setup() {
     const root = ref<HTMLElement | null>(null);
     const intro = ref<HTMLElement | null>(null);
     const pinWrap = ref<HTMLElement | null>(null);
@@ -260,7 +255,6 @@ export default defineComponent({
               if (counter.value) counter.value.textContent = String(idx).padStart(2, '0');
               if (bar.value) bar.value.style.width = `${self.progress * 100}%`;
             },
-            onToggle: (s) => s.isActive && emit('scene', '05'),
           },
         });
       };
@@ -276,10 +270,6 @@ export default defineComponent({
             opacity: 0, y: 60, duration: 1, ease: 'expo.out',
             scrollTrigger: { trigger: c, start: 'top 85%' },
           });
-        });
-        ScrollTrigger.create({
-          trigger: root.value, start: 'top center', end: 'bottom center',
-          onToggle: (s) => s.isActive && emit('scene', '05'),
         });
       }
 
