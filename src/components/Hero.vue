@@ -49,11 +49,11 @@
       <div class="md:col-span-7">
         <div class="hidden md:block eyebrow mb-6">FULL-STACK SOFTWARE ENGINEER · AI ENGINEERING · M.SC. DATA SCIENCE</div>
 
-        <h2 class="font-display font-black leading-[.95] md:leading-[.9] text-[2rem] sm:text-[2.75rem] md:text-5xl lg:text-[3.75rem] xl:text-[4.5rem]">
+        <h1 class="font-display font-black leading-[.95] md:leading-[.9] text-[2rem] sm:text-[2.75rem] md:text-5xl lg:text-[3.75rem] xl:text-[4.5rem]">
           <span class="block">I'm <span class="text-blood text-glow-red">KOH.</span></span>
           <span class="block"><span class="text-bone">I ship </span><span class="text-gold text-glow-gold italic">production software</span></span>
           <span class="block">&amp; train ML models.</span>
-        </h2>
+        </h1>
 
         <p ref="sub" class="mt-6 md:mt-8 max-w-xl text-bone/70 text-base md:text-lg leading-relaxed">
           Vientiane-based software engineer at <span class="text-gold">Datacom Lao</span>. Shipped <span class="text-gold">VinFast</span> across VN&nbsp;·&nbsp;DE&nbsp;·&nbsp;NL&nbsp;·&nbsp;FR markets at <span class="text-blood">FREEMIND</span>, now building a 12-module <span class="text-gold">enterprise ERP</span> on Laravel&nbsp;11 + React + Docker. M.Sc. in Data Science — thesis on <span class="text-blood">Student Dropout Prediction</span> with LightGBM + SHAP.
@@ -114,7 +114,7 @@ export default defineComponent({
     const scrollHint = ref<HTMLElement | null>(null);
 
     onMounted(() => {
-      const headline = document.querySelector('#hero h2') as HTMLElement | null;
+      const headline = document.querySelector('#hero h1') as HTMLElement | null;
       const reveals = [sub.value, ctaWrap.value, stats.value, scrollHint.value, badge.value].filter(Boolean);
 
       let played = false;
