@@ -28,14 +28,13 @@
         class="group relative border-b last:border-b-0 border-gold/10 overflow-hidden cursor-pointer"
         data-cursor
       >
-        <div class="container mx-auto px-6 py-8 md:py-10 flex items-center justify-between relative z-10">
-          <div class="flex items-center gap-6">
+        <div class="container mx-auto px-6 py-8 md:py-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4 md:gap-10 relative z-10">
+          <div class="flex items-center gap-6 flex-none">
             <span class="font-mono text-xs text-gold/60">0{{ i + 1 }} /</span>
-            <span class="font-display text-4xl md:text-6xl text-bone group-hover:text-bone transition-colors">{{ skill.name }}</span>
+            <span class="font-display text-3xl md:text-5xl text-bone group-hover:text-bone transition-colors">{{ skill.name }}</span>
           </div>
-          <div class="flex items-center gap-6">
-            <span class="hidden md:block text-[10px] tracking-[.4em] uppercase text-bone/40 group-hover:text-gold transition-colors">{{ skill.category }}</span>
-            <span class="font-mono text-sm text-blood">{{ skill.level }}</span>
+          <div class="md:max-w-md md:text-right text-xs md:text-sm tracking-[.12em] uppercase leading-relaxed text-bone/50 group-hover:text-gold transition-colors">
+            {{ skill.items.join(' · ') }}
           </div>
         </div>
         <!-- Hover wash -->
@@ -67,15 +66,16 @@ export default defineComponent({
     const rows = ref<HTMLElement | null>(null);
 
     const skills = [
-      { name: 'TypeScript', category: 'Language', level: '95%' },
-      { name: 'PHP / Laravel 11', category: 'Backend', level: '92%' },
-      { name: 'React + Next.js', category: 'Frontend', level: '93%' },
-      { name: 'Python + Pandas', category: 'Data / ML', level: '88%' },
-      { name: 'LightGBM · Optuna', category: 'Machine Learning', level: '85%' },
-      { name: 'Docker · Laradock', category: 'DevOps', level: '88%' },
-      { name: 'GitLab CI · MR Review', category: 'Workflow', level: '90%' },
-      { name: 'Gemini · Claude Agent SDK', category: 'AI Tooling', level: '90%' },
+      { name: 'Languages', items: ['PHP', 'JavaScript', 'TypeScript', 'Python', 'C#', 'HTML', 'CSS'] },
+      { name: 'Backend', items: ['Laravel 11', 'Node.js', 'Express', 'REST APIs'] },
+      { name: 'Frontend', items: ['React', 'Next.js', 'Vite', 'Tailwind CSS', 'jQuery', 'Svelte'] },
+      { name: 'Data & ML', items: ['Pandas', 'LightGBM', 'Optuna', 'SHAP'] },
+      { name: 'Databases', items: ['MySQL', 'MongoDB', 'SQLite', 'SQL Server', 'Firebase'] },
+      { name: 'DevOps & Cloud', items: ['Docker', 'Laradock', 'GitLab CI', 'Huawei Cloud', 'cPanel', 'Git'] },
+      { name: 'AI Engineering', items: ['Claude Code', 'Claude Agent SDK', 'Gemini API', 'Multi-agent workflows'] },
+      { name: 'Platforms', items: ['Salesforce Commerce Cloud', 'WordPress', 'Hugo', 'Unity'] },
     ];
+
 
     onMounted(() => {
       gsap.set([t1.value, t2.value, t3.value], { yPercent: 120 });
