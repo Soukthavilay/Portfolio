@@ -12,7 +12,7 @@
         </div>
         <div class="md:col-span-5">
           <p ref="lede" class="text-bone/70 text-lg max-w-md md:ml-auto">
-            Six chapters. Each one shipped, each one a different problem.
+            Nine chapters. Each one shipped, each one a different problem.
             <span class="text-gold">Scroll horizontally</span> through the reel.
           </p>
         </div>
@@ -91,7 +91,7 @@
         <span class="w-24 h-px bg-gold/40 relative overflow-hidden">
           <span ref="bar" class="absolute inset-y-0 left-0 w-0 bg-blood"></span>
         </span>
-        <span>0{{ projects.length + 1 }}</span>
+        <span>{{ String(projects.length + 1).padStart(2, '0') }}</span>
       </div>
     </div>
 
@@ -163,16 +163,16 @@ export default defineComponent({
 
     const projects = [
       {
-        title: 'Datacom Laos ERP',
+        title: 'Datacom Lao ERP',
         tag: 'Laravel 11 · React · 2024–26',
-        description: 'Enterprise ERP for Datacom Laos — CRM, Quotation, Sale Order, Purchase, Inventory, Invoice, Customer Portal. Laravel 11 monorepo behind Laradock Docker, React frontend, GitLab CI.',
+        description: '12-module enterprise ERP — CRM, Quotation, Sales Order, Purchase Order, Inventory, POS, Invoicing, Accounting, Customer Portal. RSA + field-level encryption, role-based access, audit logging. Laravel 11 + React on Laradock Docker with GitLab CI.',
         link: 'https://github.com/Soukthavilay',
         bg: 'linear-gradient(135deg, #050505 0%, #7a0a18 100%)',
       },
       {
         title: 'MR Review Assistant',
         tag: 'Gemini · Docker · 2026',
-        description: 'A Dockerised Node service that polls GitLab MRs every 5 min and pre-reviews them with Gemini 2.5 — encodes my team conventions, flags bugs, human-gated post. Caught the CUSTOMER_TYPE bug in MR !469.',
+        description: 'A Dockerised Node service that polls GitLab MRs every 5 min and pre-reviews them with Gemini 2.5 — checks them against the team\'s coding conventions; a human approves before any comment is posted. Caught a customer-type logic bug before release.',
         link: 'https://github.com/Soukthavilay',
         bg: 'linear-gradient(135deg, #0b0b0b 0%, #d4af37 220%)',
       },
@@ -184,9 +184,16 @@ export default defineComponent({
         bg: 'linear-gradient(135deg, #111111 0%, #c8102e 180%)',
       },
       {
+        title: 'PTT Laos Franchise · MoIC WBL',
+        tag: 'Laravel · React · WordPress',
+        description: 'Client delivery at Datacom Lao: the public franchise application website and back-office review system for PTT Laos, and the official WBL project website for the Ministry of Industry and Commerce, Lao PDR.',
+        link: 'https://github.com/Soukthavilay',
+        bg: 'linear-gradient(135deg, #0b0b0b 0%, #7a0a18 140%)',
+      },
+      {
         title: 'Student-Dropout Prediction',
-        tag: 'LightGBM · Master Thesis',
-        description: 'Master\'s-thesis ML pipeline on 7 523 student records (13.2 % dropout). EDA → feature engineering → Optuna-tuned LightGBM. Latin-1 Vietnamese rating decoding.',
+        tag: 'LightGBM · SHAP · M.Sc. Thesis',
+        description: 'Master\'s-thesis ML pipeline on 7 523 student records (13.2 % dropout). EDA → feature engineering → Optuna-tuned LightGBM reaching AUC 0.9186, with SHAP explaining each student\'s risk drivers.',
         link: 'https://github.com/Soukthavilay',
         bg: 'linear-gradient(135deg, #050505 0%, #d4af37 200%)',
       },
@@ -200,7 +207,7 @@ export default defineComponent({
       {
         title: 'freemind.vn + Svelte Map',
         tag: 'Hugo · Svelte · 2022–23',
-        description: 'Shipped the FREEMIND company website with Hugo + jQuery during my internship, then a Svelte-based interactive map project after promotion to junior developer.',
+        description: 'Shipped the FREEMIND company website with Hugo + jQuery during my internship, then a Svelte-based interactive map after promotion to developer. Also six months of gameplay features for the mobile game Alien Family Tree in Unity + C#.',
         link: 'https://freemind.vn/',
         bg: 'linear-gradient(135deg, #1a1a1a 0%, #d4af37 200%)',
       },
@@ -250,7 +257,7 @@ export default defineComponent({
             invalidateOnRefresh: true,
             onUpdate: (self) => {
               const idx = Math.min(projects.length, Math.floor(self.progress * (projects.length + 1)) + 1);
-              if (counter.value) counter.value.textContent = '0' + idx;
+              if (counter.value) counter.value.textContent = String(idx).padStart(2, '0');
               if (bar.value) bar.value.style.width = `${self.progress * 100}%`;
             },
             onToggle: (s) => s.isActive && emit('scene', '05'),

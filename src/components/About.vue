@@ -18,7 +18,7 @@
       <!-- Content -->
       <div class="md:col-span-9 space-y-12">
         <p ref="para" class="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-tight text-bone">
-          <span class="text-bone/30">Full-stack engineer building </span><span class="text-gold">Datacom Laos ERP</span><span class="text-bone/30"> — and a Master's-thesis researcher predicting </span><span class="text-blood">student dropout</span><span class="text-bone/30"> with </span><span class="text-gold italic">LightGBM</span><span class="text-bone/30">. I automate my own pipeline with AI agents.</span>
+          <span class="text-bone/30">Software engineer building the </span><span class="text-gold">Datacom Lao ERP</span><span class="text-bone/30"> end to end — with an M.Sc. in Data Science, predicting </span><span class="text-blood">student dropout</span><span class="text-bone/30"> with </span><span class="text-gold italic">LightGBM</span><span class="text-bone/30">. I automate my own pipeline with AI agents.</span>
         </p>
 
         <!-- Quote -->
@@ -61,12 +61,12 @@ export default defineComponent({
     const cards = ref<HTMLElement[]>([]);
     const bgQuote = ref<HTMLElement | null>(null);
     const credits = [
-      { year: '2019', text: 'Enrolled at Da Nang University of Science & Technology — Information Technology.' },
+      { year: '2019', text: 'Enrolled at University of Science and Technology, The University of Da Nang — Information Technology.' },
       { year: '2022', text: 'FREEMIND internship — Hugo, jQuery, JS. Shipped freemind.vn.' },
-      { year: '2023', text: 'Junior dev at FREEMIND. Svelte map project, then VinFast rollout across VN · DE · NL · FR on Salesforce.' },
-      { year: '2024', text: 'Joined Datacom Laos ERP — building CRM, Quotation & Sales modules on Laravel 11 + React + Docker.' },
+      { year: '2023', text: 'Promoted to developer at FREEMIND. Svelte map project, then VinFast rollout across VN · DE · NL · FR on Salesforce.' },
+      { year: '2024', text: 'Joined Datacom Lao as Software Engineer — enterprise ERP on Laravel 11 + React + Docker. Started M.Sc. in Data Science at Quy Nhon University.' },
       { year: '2025', text: 'Master\'s research — Student-Dropout Prediction with LightGBM, Optuna, SHAP.' },
-      { year: '2026', text: 'Shipping Datacom ERP. Built MR-Review AI + Coordinator Agent to multiply my output.' },
+      { year: '2026', text: 'M.Sc. in Data Science. Leading a team of 2 on the Datacom ERP; built MR Review Assistant + Coordinator Agent.' },
     ];
 
     onMounted(() => {

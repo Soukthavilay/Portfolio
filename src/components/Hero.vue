@@ -45,7 +45,7 @@
             <img
               ref="portrait"
               src="../assets/514401675_2480267668978471_6021294976918673459_n.jpg"
-              alt="Boupaphan Soukthavilay"
+              alt="Soukthavilay Bouphaphan"
               class="w-full h-full object-cover saturate-125 contrast-110"
             />
           </div>
@@ -60,14 +60,14 @@
           <span class="absolute -bottom-1 -right-1 md:-bottom-2 md:-right-2 w-px h-3 md:h-4 bg-gold"></span>
           <!-- Floating badge -->
           <div ref="badge" class="absolute -bottom-4 -right-4 md:-bottom-6 md:-right-6 bg-blood text-bone px-3 md:px-4 py-1.5 md:py-2 font-mono text-[9px] md:text-[10px] tracking-[.3em]">
-            EST · 2020
+            EST · 2022
           </div>
         </div>
       </div>
 
       <!-- Headline -->
       <div class="md:col-span-7">
-        <div class="hidden md:block eyebrow mb-6">FULL-STACK ENGINEER · ML RESEARCHER · LAOS</div>
+        <div class="hidden md:block eyebrow mb-6">FULL-STACK SOFTWARE ENGINEER · AI ENGINEERING · M.SC. DATA SCIENCE</div>
 
         <h2 class="font-display font-black leading-[.95] md:leading-[.9] text-[2rem] sm:text-[2.75rem] md:text-5xl lg:text-[3.75rem] xl:text-[4.5rem]">
           <span class="block"><span ref="l1">I'm </span><span ref="l2" class="text-blood text-glow-red">KOH.</span></span>
@@ -76,7 +76,7 @@
         </h2>
 
         <p ref="sub" class="mt-6 md:mt-8 max-w-xl text-bone/70 text-base md:text-lg leading-relaxed">
-          Đà&nbsp;Nẵng-based full-stack engineer. Shipped <span class="text-gold">VinFast</span> across VN&nbsp;·&nbsp;DE&nbsp;·&nbsp;NL&nbsp;·&nbsp;FR markets at <span class="text-blood">FREEMIND</span>, now building <span class="text-gold">Datacom Laos ERP</span> on Laravel&nbsp;11 + React + Docker, and researching <span class="text-blood">Student Dropout Prediction</span> with LightGBM + SHAP for my Master's thesis.
+          Vientiane-based software engineer at <span class="text-gold">Datacom Lao</span>. Shipped <span class="text-gold">VinFast</span> across VN&nbsp;·&nbsp;DE&nbsp;·&nbsp;NL&nbsp;·&nbsp;FR markets at <span class="text-blood">FREEMIND</span>, now building a 12-module <span class="text-gold">enterprise ERP</span> on Laravel&nbsp;11 + React + Docker. M.Sc. in Data Science — thesis on <span class="text-blood">Student Dropout Prediction</span> with LightGBM + SHAP.
         </p>
 
         <div ref="ctaWrap" class="mt-8 md:mt-10 flex flex-wrap gap-3 md:gap-4 items-center">
@@ -93,12 +93,12 @@
         <!-- Stats -->
         <div ref="stats" class="mt-10 md:mt-14 grid grid-cols-3 gap-4 md:gap-6 max-w-lg">
           <div class="border-l border-gold/30 pl-3 md:pl-4">
-            <div class="font-display text-2xl md:text-3xl text-gold">03<span class="text-blood">+</span></div>
+            <div class="font-display text-2xl md:text-3xl text-gold">04<span class="text-blood">+</span></div>
             <div class="text-[9px] md:text-[10px] tracking-[.3em] text-bone/60 uppercase mt-1">Years</div>
           </div>
           <div class="border-l border-gold/30 pl-3 md:pl-4">
-            <div class="font-display text-2xl md:text-3xl text-gold">30<span class="text-blood">+</span></div>
-            <div class="text-[9px] md:text-[10px] tracking-[.3em] text-bone/60 uppercase mt-1">Shipped</div>
+            <div class="font-display text-2xl md:text-3xl text-gold">12</div>
+            <div class="text-[9px] md:text-[10px] tracking-[.3em] text-bone/60 uppercase mt-1">ERP Modules</div>
           </div>
           <div class="border-l border-gold/30 pl-3 md:pl-4">
             <div class="font-display text-2xl md:text-3xl text-gold">7K<span class="text-blood">+</span></div>
@@ -118,12 +118,12 @@
     <div ref="marqueeWrap" class="absolute bottom-0 left-0 right-0 z-10 border-y border-gold/20 bg-ink/80 backdrop-blur overflow-hidden">
       <div ref="marquee" class="flex whitespace-nowrap py-2.5 md:py-3 font-display text-xs md:text-sm tracking-[.4em]">
         <template v-for="i in 2" :key="i">
-          <span class="px-6 md:px-8 text-bone">VUE</span><span class="text-blood">✦</span>
+          <span class="px-6 md:px-8 text-bone">LARAVEL</span><span class="text-blood">✦</span>
           <span class="px-6 md:px-8 text-gold">REACT</span><span class="text-blood">✦</span>
           <span class="px-6 md:px-8 text-bone">UNITY</span><span class="text-blood">✦</span>
           <span class="px-6 md:px-8 text-gold">NODE</span><span class="text-blood">✦</span>
           <span class="px-6 md:px-8 text-bone">TYPESCRIPT</span><span class="text-blood">✦</span>
-          <span class="px-6 md:px-8 text-gold">GSAP</span><span class="text-blood">✦</span>
+          <span class="px-6 md:px-8 text-gold">PYTHON</span><span class="text-blood">✦</span>
           <span class="px-6 md:px-8 text-bone">SVELTE</span><span class="text-blood">✦</span>
           <span class="px-6 md:px-8 text-gold">HUGO</span><span class="text-blood">✦</span>
         </template>

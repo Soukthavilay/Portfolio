@@ -25,23 +25,23 @@
         <ul ref="list" class="space-y-4 pt-6 border-t border-gold/20">
           <li class="flex items-center justify-between group">
             <span class="font-mono text-[10px] tracking-[.3em] text-gold/70">EMAIL</span>
-            <a href="mailto:vivopakselaocom@gmail.com" class="text-bone group-hover:text-blood transition-colors">vivopakselaocom@gmail.com</a>
+            <a href="mailto:soukthavilay2000@gmail.com" class="text-bone group-hover:text-blood transition-colors">soukthavilay2000@gmail.com</a>
           </li>
           <li class="flex items-center justify-between group">
             <span class="font-mono text-[10px] tracking-[.3em] text-gold/70">PHONE</span>
-            <a href="tel:+84888946837" class="text-bone group-hover:text-blood transition-colors">+84 888 946 837</a>
+            <a href="tel:+8562093169735" class="text-bone group-hover:text-blood transition-colors">+856 20 9316 9735</a>
           </li>
           <li class="flex items-center justify-between group">
             <span class="font-mono text-[10px] tracking-[.3em] text-gold/70">BASED</span>
-            <span class="text-bone">Đà Nẵng · Vietnam</span>
+            <span class="text-bone">Vientiane · Lao PDR</span>
           </li>
           <li class="flex items-center justify-between group">
             <span class="font-mono text-[10px] tracking-[.3em] text-gold/70">SPEAKS</span>
-            <span class="text-bone text-right text-sm">Vietnamese · English · Thai</span>
+            <span class="text-bone text-right text-sm">Lao · Vietnamese · English</span>
           </li>
           <li class="flex items-center justify-between group">
             <span class="font-mono text-[10px] tracking-[.3em] text-gold/70">NOW</span>
-            <span class="text-bone text-right text-sm">Datacom Laos ERP &middot; Master's thesis</span>
+            <span class="text-bone text-right text-sm">Datacom Lao &middot; ERP &amp; AI tooling</span>
           </li>
           <li class="flex items-center justify-between group">
             <span class="font-mono text-[10px] tracking-[.3em] text-gold/70">STATUS</span>
